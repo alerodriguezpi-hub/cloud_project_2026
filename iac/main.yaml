@@ -1,0 +1,493 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  GTN-2026-2 Proyecto 5 - Dashboard de indicadores estudiantiles.
+  S3 (raw/curated) -> Lambda -> Parquet -> Glue/Athena -> Grafana en EC2. EventBridge refresca de forma programada.
+
+# Despliegue (ver scripts/deploy.sh, que empaqueta la Lambda antes de desplegar):
+#   aws cloudformation deploy --template-file build/main.packaged.yaml --stack-name gtn-<equipo> \
+#     --capabilities CAPABILITY_NAMED_IAM --parameter-overrides Equipo=<equipo> LabRoleArn=<arn>
+
+Parameters:
+  Equipo:
+    Type: String
+    Description: Nombre del equipo en minúsculas (se usa en nombres de recursos y en el tag Equipo).
+    AllowedPattern: "^[a-z0-9][a-z0-9-]{1,20}$"
+  LabRoleArn:
+    Type: String
+    Default: ""
+    Description: >-
+      ARN de LabRole (AWS Academy no permite crear roles IAM). Si se deja vacío, la plantilla crea
+      roles de mínimo privilegio propios (requiere CAPABILITY_NAMED_IAM).
+  LabInstanceProfileName:
+    Type: String
+    Default: LabInstanceProfile
+    Description: Instance profile existente de AWS Academy; solo se usa cuando LabRoleArn no está vacío.
+  GrafanaAdminPassword:
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    Description: Contraseña del admin de Grafana (la genera scripts/deploy.sh si no se entrega).
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro, t3.small]
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  AllowedCidr:
+    Type: String
+    Default: 0.0.0.0/0
+    Description: CIDR con acceso HTTP al Grafana de solo lectura (HU-04). Restrinja si es posible.
+    AllowedPattern: "^([0-9]{1,3}\\.){3}[0-9]{1,3}/[0-9]{1,2}$"
+  PandasLayerArn:
+    Type: String
+    Default: arn:aws:lambda:us-east-1:336392948345:layer:AWSSDKPandas-Python312:20
+    Description: >-
+      Capa administrada AWS SDK for pandas (pandas + pyarrow) para Python 3.12. Verifique la última versión
+      en https://aws-sdk-pandas.readthedocs.io/en/stable/layers.html y ajuste la región/versión si cambió.
+  RefreshSchedule:
+    Type: String
+    Default: rate(1 day)
+    Description: Reto extra - expresión de EventBridge para el refresco programado.
+  RefreshState:
+    Type: String
+    Default: ENABLED
+    AllowedValues: [ENABLED, DISABLED]
+
+Conditions:
+  UsarLabRole: !Not [!Equals [!Ref LabRoleArn, ""]]
+  CrearRoles: !Equals [!Ref LabRoleArn, ""]
+
+Resources:
+  # ---------------------------------------------------------------- Almacenamiento (S3)
+  DataBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    DependsOn: LambdaInvokePermission
+    Properties:
+      BucketName: !Sub gtn-${Equipo}-${AWS::AccountId}-datos
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      NotificationConfiguration:
+        LambdaConfigurations:
+          - Event: s3:ObjectCreated:*
+            Function: !GetAtt ProcesarCsvFunction.Arn
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: raw/
+                  - Name: suffix
+                    Value: .csv
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  DataBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DataBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: SoloTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt DataBucket.Arn
+              - !Sub "${DataBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  AthenaResultsBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    Properties:
+      BucketName: !Sub gtn-${Equipo}-${AWS::AccountId}-athena
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpirarResultados
+            Status: Enabled
+            ExpirationInDays: 7
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  # ---------------------------------------------------------------- Roles (solo si no hay LabRole)
+  LambdaRolePropio:
+    Type: AWS::IAM::Role
+    Condition: CrearRoles
+    Properties:
+      RoleName: !Sub gtn-${Equipo}-lambda
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: s3-datos
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject]
+                Resource: !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-datos/*
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-datos
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  GrafanaRolePropio:
+    Type: AWS::IAM::Role
+    Condition: CrearRoles
+    Properties:
+      RoleName: !Sub gtn-${Equipo}-grafana
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: athena-lectura
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - athena:StartQueryExecution
+                  - athena:GetQueryExecution
+                  - athena:GetQueryResults
+                  - athena:StopQueryExecution
+                  - athena:GetWorkGroup
+                  - athena:ListWorkGroups
+                  - athena:ListDataCatalogs
+                  - athena:ListDatabases
+                  - athena:ListTableMetadata
+                  - athena:GetTableMetadata
+                Resource: "*"
+              - Effect: Allow
+                Action: [glue:GetDatabase, glue:GetDatabases, glue:GetTable, glue:GetTables, glue:GetPartition, glue:GetPartitions]
+                Resource: "*"
+              - Effect: Allow
+                Action: [s3:GetObject, s3:ListBucket]
+                Resource:
+                  - !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-datos
+                  - !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-datos/*
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:ListBucket, s3:GetBucketLocation, s3:AbortMultipartUpload]
+                Resource:
+                  - !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-athena
+                  - !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-athena/*
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  GrafanaInstanceProfilePropio:
+    Type: AWS::IAM::InstanceProfile
+    Condition: CrearRoles
+    Properties:
+      InstanceProfileName: !Sub gtn-${Equipo}-grafana
+      Roles: [!Ref GrafanaRolePropio]
+
+  # ---------------------------------------------------------------- Procesamiento (Lambda)
+  ProcesarCsvFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub gtn-${Equipo}-procesar-csv
+      Runtime: python3.12
+      Handler: handler.lambda_handler
+      Code: ../src/lambda/ # `aws cloudformation package` lo sube a S3 (ver scripts/deploy.sh)
+      Role: !If [UsarLabRole, !Ref LabRoleArn, !GetAtt LambdaRolePropio.Arn]
+      Layers: [!Ref PandasLayerArn]
+      MemorySize: 512
+      Timeout: 120
+      Environment:
+        Variables:
+          CURATED_PREFIX: curated
+          DATA_BUCKET: !Sub gtn-${Equipo}-${AWS::AccountId}-datos
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  LambdaInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ProcesarCsvFunction
+      Action: lambda:InvokeFunction
+      Principal: s3.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-datos
+
+  # ---------------------------------------------------------------- Reto extra: EventBridge
+  RefrescoProgramado:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub gtn-${Equipo}-refresco
+      Description: Reprocesa todos los CSV de raw/ hacia curated/ de forma programada.
+      ScheduleExpression: !Ref RefreshSchedule
+      State: !Ref RefreshState
+      Targets:
+        - Id: ProcesarCsv
+          Arn: !GetAtt ProcesarCsvFunction.Arn
+          Input: '{"accion": "reprocesar"}'
+
+  RefrescoPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ProcesarCsvFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt RefrescoProgramado.Arn
+
+  # ---------------------------------------------------------------- Catálogo y consulta (Glue + Athena)
+  GlueDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: indicadores_estudiantiles
+        Description: Indicadores estudiantiles (deserción, promedios y uso de laboratorios).
+
+  GlueTable:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseName: !Ref GlueDatabase
+      TableInput:
+        Name: indicadores
+        TableType: EXTERNAL_TABLE
+        Parameters:
+          classification: parquet
+          parquet.compression: SNAPPY
+          projection.enabled: "true"
+          projection.periodo.type: enum
+          projection.periodo.values: "2022-1,2022-2,2023-1,2023-2,2024-1,2024-2,2025-1,2025-2,2026-1,2026-2"
+          storage.location.template: !Sub "s3://gtn-${Equipo}-${AWS::AccountId}-datos/curated/periodo=${!periodo}/"
+        PartitionKeys:
+          - { Name: periodo, Type: string }
+        StorageDescriptor:
+          Location: !Sub s3://gtn-${Equipo}-${AWS::AccountId}-datos/curated/
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+          Columns:
+            - { Name: programa, Type: string }
+            - { Name: matriculados, Type: bigint }
+            - { Name: desertores, Type: bigint }
+            - { Name: promedio, Type: double }
+            - { Name: laboratorio, Type: string }
+            - { Name: franja_horaria, Type: string }
+            - { Name: dia, Type: string }
+            - { Name: horas_uso, Type: double }
+
+  AthenaWorkGroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: !Sub gtn-${Equipo}
+      State: ENABLED
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        PublishCloudWatchMetricsEnabled: true
+        BytesScannedCutoffPerQuery: 1073741824 # 1 GB: corta consultas descontroladas (FinOps)
+        ResultConfiguration:
+          OutputLocation: !Sub s3://${AthenaResultsBucket}/resultados/
+          EncryptionConfiguration:
+            EncryptionOption: SSE_S3
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  # ---------------------------------------------------------------- Red y cómputo (Grafana en EC2 + Docker)
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/24
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - { Key: Name, Value: !Sub "gtn-${Equipo}-vpc" }
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.0.0/26
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      MapPublicIpOnLaunch: true
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  DefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  SubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  GrafanaSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Grafana (3000) de solo lectura; sin SSH (administrar por SSM o consola).
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3000
+          ToPort: 3000
+          CidrIp: !Ref AllowedCidr
+          Description: Dashboard Grafana
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  GrafanaInstance:
+    Type: AWS::EC2::Instance
+    DependsOn: DefaultRoute
+    Properties:
+      ImageId: !Ref LatestAmiId
+      InstanceType: !Ref InstanceType
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds: [!Ref GrafanaSecurityGroup]
+      IamInstanceProfile: !If [UsarLabRole, !Ref LabInstanceProfileName, !Ref GrafanaInstanceProfilePropio]
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 8
+            VolumeType: gp3
+            Encrypted: true
+      MetadataOptions:
+        HttpTokens: required
+      Tags:
+        - { Key: Name, Value: !Sub "gtn-${Equipo}-grafana" }
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y docker cronie
+          systemctl enable --now docker crond
+          mkdir -p /usr/local/lib/docker/cli-plugins /opt/grafana
+          curl -fsSL https://github.com/docker/compose/releases/download/v2.29.7/docker-compose-linux-$(uname -m) \
+            -o /usr/local/lib/docker/cli-plugins/docker-compose
+          chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
+          # Variables que consume docker-compose.yml y el datasource provisionado.
+          cat > /opt/grafana/.env <<'ENVEOF'
+          GRAFANA_ADMIN_PASSWORD=${GrafanaAdminPassword}
+          AWS_REGION=${AWS::Region}
+          ATHENA_WORKGROUP=gtn-${Equipo}
+          ATHENA_DATABASE=indicadores_estudiantiles
+          ATHENA_OUTPUT=s3://gtn-${Equipo}-${AWS::AccountId}-athena/resultados/
+          ENVEOF
+          chmod 600 /opt/grafana/.env
+
+          # Sincroniza docker-compose.yml + grafana/ desde S3 (los sube scripts/deploy.sh / Jenkins).
+          cat > /usr/local/bin/grafana-sync.sh <<'SYNCEOF'
+          #!/bin/bash
+          set -euo pipefail
+          aws s3 sync s3://gtn-${Equipo}-${AWS::AccountId}-datos/_config/ /opt/grafana/ --exclude ".env" --region ${AWS::Region}
+          cd /opt/grafana
+          [ -f docker-compose.yml ] && docker compose --env-file .env up -d
+          SYNCEOF
+          chmod +x /usr/local/bin/grafana-sync.sh
+          echo "*/5 * * * * root /usr/local/bin/grafana-sync.sh >> /var/log/grafana-sync.log 2>&1" > /etc/cron.d/grafana-sync
+          /usr/local/bin/grafana-sync.sh || true
+
+Outputs:
+  BucketDatos:
+    Description: Bucket del data lake (subir CSV a raw/).
+    Value: !Ref DataBucket
+  ComandoSubirCsv:
+    Description: Comando para alimentar el tablero (HU-01).
+    Value: !Sub aws s3 cp data/indicadores_2024-2.csv s3://${DataBucket}/raw/
+  AthenaWorkGroupName:
+    Value: !Ref AthenaWorkGroup
+  GlueDatabaseName:
+    Value: !Ref GlueDatabase
+  GrafanaUrl:
+    Description: URL del tablero (HU-04). Cambia si la instancia se apaga y se vuelve a encender.
+    Value: !Sub http://${GrafanaInstance.PublicIp}:3000
+  GrafanaInstanceId:
+    Value: !Ref GrafanaInstance
+  RefrescoRegla:
+    Value: !Ref RefrescoProgramado

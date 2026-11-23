@@ -1,0 +1,433 @@
+periodo,programa,matriculados,desertores,promedio,laboratorio,franja_horaria,dia,horas_uso
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,06:00-08:00,Lunes,2.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,06:00-08:00,Martes,3.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,06:00-08:00,Miércoles,2.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,06:00-08:00,Jueves,2.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,06:00-08:00,Viernes,2.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,06:00-08:00,Sábado,1.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,08:00-10:00,Lunes,4.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,08:00-10:00,Martes,5.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,08:00-10:00,Miércoles,8.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,08:00-10:00,Jueves,6.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,08:00-10:00,Viernes,5.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,08:00-10:00,Sábado,2.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,10:00-12:00,Lunes,8.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,10:00-12:00,Martes,8.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,10:00-12:00,Miércoles,8.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,10:00-12:00,Jueves,8.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,10:00-12:00,Viernes,5.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,10:00-12:00,Sábado,2.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,14:00-16:00,Lunes,5.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,14:00-16:00,Martes,4.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,14:00-16:00,Miércoles,7.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,14:00-16:00,Jueves,5.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,14:00-16:00,Viernes,3.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,14:00-16:00,Sábado,1.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,16:00-18:00,Lunes,7.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,16:00-18:00,Martes,6.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,16:00-18:00,Miércoles,8.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,16:00-18:00,Jueves,8.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,16:00-18:00,Viernes,4.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,16:00-18:00,Sábado,2.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,18:00-20:00,Lunes,3.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,18:00-20:00,Martes,3.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,18:00-20:00,Miércoles,5.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,18:00-20:00,Jueves,5.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,18:00-20:00,Viernes,3.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Redes,18:00-20:00,Sábado,1.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,06:00-08:00,Lunes,2.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,06:00-08:00,Martes,3.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,06:00-08:00,Miércoles,4.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,06:00-08:00,Jueves,3.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,06:00-08:00,Viernes,3.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,06:00-08:00,Sábado,0.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,08:00-10:00,Lunes,6.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,08:00-10:00,Martes,7.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,08:00-10:00,Miércoles,7.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,08:00-10:00,Jueves,4.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,08:00-10:00,Viernes,4.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,08:00-10:00,Sábado,2.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,10:00-12:00,Lunes,5.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,10:00-12:00,Martes,6.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,10:00-12:00,Miércoles,7.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,10:00-12:00,Jueves,8.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,10:00-12:00,Viernes,4.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,10:00-12:00,Sábado,2.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,14:00-16:00,Lunes,5.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,14:00-16:00,Martes,6.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,14:00-16:00,Miércoles,6.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,14:00-16:00,Jueves,5.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,14:00-16:00,Viernes,4.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,14:00-16:00,Sábado,2.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,16:00-18:00,Lunes,6.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,16:00-18:00,Martes,7.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,16:00-18:00,Miércoles,7.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,16:00-18:00,Jueves,7.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,16:00-18:00,Viernes,4.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,16:00-18:00,Sábado,2.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,18:00-20:00,Lunes,4.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,18:00-20:00,Martes,5.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,18:00-20:00,Miércoles,4.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,18:00-20:00,Jueves,4.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,18:00-20:00,Viernes,4.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Software,18:00-20:00,Sábado,1.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,06:00-08:00,Lunes,2.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,06:00-08:00,Martes,3.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,06:00-08:00,Miércoles,2.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,06:00-08:00,Jueves,2.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,06:00-08:00,Viernes,2.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,06:00-08:00,Sábado,1.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,08:00-10:00,Lunes,6.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,08:00-10:00,Martes,4.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,08:00-10:00,Miércoles,7.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,08:00-10:00,Jueves,5.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,08:00-10:00,Viernes,6.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,08:00-10:00,Sábado,1.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,10:00-12:00,Lunes,7.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,10:00-12:00,Martes,6.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,10:00-12:00,Miércoles,8.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,10:00-12:00,Jueves,7.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,10:00-12:00,Viernes,6.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,10:00-12:00,Sábado,2.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,14:00-16:00,Lunes,6.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,14:00-16:00,Martes,5.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,14:00-16:00,Miércoles,7.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,14:00-16:00,Jueves,7.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,14:00-16:00,Viernes,6.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,14:00-16:00,Sábado,1.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,16:00-18:00,Lunes,5.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,16:00-18:00,Martes,5.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,16:00-18:00,Miércoles,6.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,16:00-18:00,Jueves,7.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,16:00-18:00,Viernes,6.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,16:00-18:00,Sábado,2.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,18:00-20:00,Lunes,4.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,18:00-20:00,Martes,5.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,18:00-20:00,Miércoles,5.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,18:00-20:00,Jueves,5.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,18:00-20:00,Viernes,2.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Electrónica,18:00-20:00,Sábado,1.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,06:00-08:00,Lunes,4.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,06:00-08:00,Martes,3.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,06:00-08:00,Miércoles,3.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,06:00-08:00,Jueves,4.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,06:00-08:00,Viernes,3.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,06:00-08:00,Sábado,1.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,08:00-10:00,Lunes,7.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,08:00-10:00,Martes,5.7
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,08:00-10:00,Miércoles,6.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,08:00-10:00,Jueves,6.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,08:00-10:00,Viernes,5.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,08:00-10:00,Sábado,2.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,10:00-12:00,Lunes,7.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,10:00-12:00,Martes,7.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,10:00-12:00,Miércoles,9.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,10:00-12:00,Jueves,6.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,10:00-12:00,Viernes,5.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,10:00-12:00,Sábado,1.9
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,14:00-16:00,Lunes,4.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,14:00-16:00,Martes,7.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,14:00-16:00,Miércoles,6.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,14:00-16:00,Jueves,5.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,14:00-16:00,Viernes,5.3
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,14:00-16:00,Sábado,2.0
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,16:00-18:00,Lunes,4.5
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,16:00-18:00,Martes,6.2
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,16:00-18:00,Miércoles,5.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,16:00-18:00,Jueves,7.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,16:00-18:00,Viernes,4.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,16:00-18:00,Sábado,1.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,18:00-20:00,Lunes,3.1
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,18:00-20:00,Martes,4.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,18:00-20:00,Miércoles,3.4
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,18:00-20:00,Jueves,5.6
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,18:00-20:00,Viernes,2.8
+2024-1,Ingeniería de Sistemas,339,41,3.72,Lab Cómputo,18:00-20:00,Sábado,1.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,06:00-08:00,Lunes,2.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,06:00-08:00,Martes,4.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,06:00-08:00,Miércoles,4.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,06:00-08:00,Jueves,2.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,06:00-08:00,Viernes,2.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,06:00-08:00,Sábado,1.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,08:00-10:00,Lunes,6.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,08:00-10:00,Martes,5.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,08:00-10:00,Miércoles,5.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,08:00-10:00,Jueves,7.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,08:00-10:00,Viernes,5.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,08:00-10:00,Sábado,2.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,10:00-12:00,Lunes,8.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,10:00-12:00,Martes,7.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,10:00-12:00,Miércoles,7.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,10:00-12:00,Jueves,7.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,10:00-12:00,Viernes,5.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,10:00-12:00,Sábado,2.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,14:00-16:00,Lunes,3.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,14:00-16:00,Martes,5.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,14:00-16:00,Miércoles,7.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,14:00-16:00,Jueves,4.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,14:00-16:00,Viernes,4.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,14:00-16:00,Sábado,2.1
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,16:00-18:00,Lunes,6.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,16:00-18:00,Martes,8.1
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,16:00-18:00,Miércoles,8.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,16:00-18:00,Jueves,7.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,16:00-18:00,Viernes,4.1
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,16:00-18:00,Sábado,2.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,18:00-20:00,Lunes,4.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,18:00-20:00,Martes,3.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,18:00-20:00,Miércoles,3.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,18:00-20:00,Jueves,3.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,18:00-20:00,Viernes,3.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Redes,18:00-20:00,Sábado,1.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,06:00-08:00,Lunes,2.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,06:00-08:00,Martes,4.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,06:00-08:00,Miércoles,4.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,06:00-08:00,Jueves,3.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,06:00-08:00,Viernes,3.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,06:00-08:00,Sábado,0.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,08:00-10:00,Lunes,7.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,08:00-10:00,Martes,8.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,08:00-10:00,Miércoles,4.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,08:00-10:00,Jueves,7.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,08:00-10:00,Viernes,6.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,08:00-10:00,Sábado,2.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,10:00-12:00,Lunes,8.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,10:00-12:00,Martes,7.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,10:00-12:00,Miércoles,5.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,10:00-12:00,Jueves,9.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,10:00-12:00,Viernes,6.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,10:00-12:00,Sábado,2.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,14:00-16:00,Lunes,5.1
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,14:00-16:00,Martes,6.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,14:00-16:00,Miércoles,4.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,14:00-16:00,Jueves,6.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,14:00-16:00,Viernes,3.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,14:00-16:00,Sábado,2.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,16:00-18:00,Lunes,7.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,16:00-18:00,Martes,6.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,16:00-18:00,Miércoles,7.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,16:00-18:00,Jueves,6.1
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,16:00-18:00,Viernes,6.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,16:00-18:00,Sábado,2.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,18:00-20:00,Lunes,3.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,18:00-20:00,Martes,3.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,18:00-20:00,Miércoles,4.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,18:00-20:00,Jueves,4.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,18:00-20:00,Viernes,4.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Software,18:00-20:00,Sábado,1.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,06:00-08:00,Lunes,2.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,06:00-08:00,Martes,4.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,06:00-08:00,Miércoles,3.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,06:00-08:00,Jueves,4.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,06:00-08:00,Viernes,2.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,06:00-08:00,Sábado,1.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,08:00-10:00,Lunes,7.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,08:00-10:00,Martes,5.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,08:00-10:00,Miércoles,7.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,08:00-10:00,Jueves,8.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,08:00-10:00,Viernes,4.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,08:00-10:00,Sábado,1.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,10:00-12:00,Lunes,7.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,10:00-12:00,Martes,6.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,10:00-12:00,Miércoles,5.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,10:00-12:00,Jueves,7.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,10:00-12:00,Viernes,6.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,10:00-12:00,Sábado,2.1
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,14:00-16:00,Lunes,4.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,14:00-16:00,Martes,7.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,14:00-16:00,Miércoles,6.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,14:00-16:00,Jueves,7.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,14:00-16:00,Viernes,4.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,14:00-16:00,Sábado,2.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,16:00-18:00,Lunes,6.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,16:00-18:00,Martes,5.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,16:00-18:00,Miércoles,8.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,16:00-18:00,Jueves,6.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,16:00-18:00,Viernes,4.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,16:00-18:00,Sábado,1.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,18:00-20:00,Lunes,4.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,18:00-20:00,Martes,3.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,18:00-20:00,Miércoles,4.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,18:00-20:00,Jueves,3.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,18:00-20:00,Viernes,3.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Electrónica,18:00-20:00,Sábado,1.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,06:00-08:00,Lunes,3.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,06:00-08:00,Martes,3.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,06:00-08:00,Miércoles,2.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,06:00-08:00,Jueves,3.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,06:00-08:00,Viernes,2.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,06:00-08:00,Sábado,1.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,08:00-10:00,Lunes,4.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,08:00-10:00,Martes,4.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,08:00-10:00,Miércoles,5.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,08:00-10:00,Jueves,6.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,08:00-10:00,Viernes,4.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,08:00-10:00,Sábado,2.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,10:00-12:00,Lunes,6.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,10:00-12:00,Martes,7.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,10:00-12:00,Miércoles,8.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,10:00-12:00,Jueves,5.4
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,10:00-12:00,Viernes,5.9
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,10:00-12:00,Sábado,2.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,14:00-16:00,Lunes,5.1
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,14:00-16:00,Martes,4.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,14:00-16:00,Miércoles,7.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,14:00-16:00,Jueves,7.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,14:00-16:00,Viernes,3.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,14:00-16:00,Sábado,2.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,16:00-18:00,Lunes,7.3
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,16:00-18:00,Martes,6.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,16:00-18:00,Miércoles,8.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,16:00-18:00,Jueves,7.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,16:00-18:00,Viernes,6.7
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,16:00-18:00,Sábado,2.8
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,18:00-20:00,Lunes,3.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,18:00-20:00,Martes,4.5
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,18:00-20:00,Miércoles,5.0
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,18:00-20:00,Jueves,3.6
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,18:00-20:00,Viernes,3.2
+2024-1,Ingeniería Industrial,309,34,3.63,Lab Cómputo,18:00-20:00,Sábado,1.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,06:00-08:00,Lunes,3.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,06:00-08:00,Martes,3.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,06:00-08:00,Miércoles,4.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,06:00-08:00,Jueves,3.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,06:00-08:00,Viernes,2.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,06:00-08:00,Sábado,0.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,08:00-10:00,Lunes,7.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,08:00-10:00,Martes,5.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,08:00-10:00,Miércoles,6.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,08:00-10:00,Jueves,5.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,08:00-10:00,Viernes,4.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,08:00-10:00,Sábado,2.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,10:00-12:00,Lunes,6.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,10:00-12:00,Martes,9.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,10:00-12:00,Miércoles,6.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,10:00-12:00,Jueves,7.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,10:00-12:00,Viernes,7.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,10:00-12:00,Sábado,2.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,14:00-16:00,Lunes,4.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,14:00-16:00,Martes,7.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,14:00-16:00,Miércoles,5.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,14:00-16:00,Jueves,6.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,14:00-16:00,Viernes,5.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,14:00-16:00,Sábado,1.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,16:00-18:00,Lunes,5.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,16:00-18:00,Martes,5.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,16:00-18:00,Miércoles,6.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,16:00-18:00,Jueves,5.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,16:00-18:00,Viernes,5.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,16:00-18:00,Sábado,1.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,18:00-20:00,Lunes,4.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,18:00-20:00,Martes,4.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,18:00-20:00,Miércoles,4.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,18:00-20:00,Jueves,4.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,18:00-20:00,Viernes,4.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Redes,18:00-20:00,Sábado,1.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,06:00-08:00,Lunes,3.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,06:00-08:00,Martes,4.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,06:00-08:00,Miércoles,4.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,06:00-08:00,Jueves,3.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,06:00-08:00,Viernes,3.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,06:00-08:00,Sábado,1.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,08:00-10:00,Lunes,4.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,08:00-10:00,Martes,6.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,08:00-10:00,Miércoles,5.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,08:00-10:00,Jueves,5.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,08:00-10:00,Viernes,5.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,08:00-10:00,Sábado,1.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,10:00-12:00,Lunes,8.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,10:00-12:00,Martes,9.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,10:00-12:00,Miércoles,8.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,10:00-12:00,Jueves,8.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,10:00-12:00,Viernes,6.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,10:00-12:00,Sábado,3.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,14:00-16:00,Lunes,4.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,14:00-16:00,Martes,4.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,14:00-16:00,Miércoles,6.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,14:00-16:00,Jueves,6.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,14:00-16:00,Viernes,3.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,14:00-16:00,Sábado,2.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,16:00-18:00,Lunes,4.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,16:00-18:00,Martes,8.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,16:00-18:00,Miércoles,6.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,16:00-18:00,Jueves,5.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,16:00-18:00,Viernes,4.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,16:00-18:00,Sábado,1.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,18:00-20:00,Lunes,3.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,18:00-20:00,Martes,3.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,18:00-20:00,Miércoles,4.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,18:00-20:00,Jueves,3.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,18:00-20:00,Viernes,3.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Software,18:00-20:00,Sábado,1.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,06:00-08:00,Lunes,3.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,06:00-08:00,Martes,3.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,06:00-08:00,Miércoles,2.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,06:00-08:00,Jueves,2.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,06:00-08:00,Viernes,2.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,06:00-08:00,Sábado,1.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,08:00-10:00,Lunes,7.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,08:00-10:00,Martes,8.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,08:00-10:00,Miércoles,6.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,08:00-10:00,Jueves,6.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,08:00-10:00,Viernes,4.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,08:00-10:00,Sábado,2.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,10:00-12:00,Lunes,8.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,10:00-12:00,Martes,9.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,10:00-12:00,Miércoles,9.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,10:00-12:00,Jueves,7.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,10:00-12:00,Viernes,6.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,10:00-12:00,Sábado,2.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,14:00-16:00,Lunes,4.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,14:00-16:00,Martes,7.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,14:00-16:00,Miércoles,4.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,14:00-16:00,Jueves,7.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,14:00-16:00,Viernes,5.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,14:00-16:00,Sábado,1.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,16:00-18:00,Lunes,6.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,16:00-18:00,Martes,5.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,16:00-18:00,Miércoles,8.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,16:00-18:00,Jueves,8.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,16:00-18:00,Viernes,5.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,16:00-18:00,Sábado,2.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,18:00-20:00,Lunes,3.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,18:00-20:00,Martes,4.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,18:00-20:00,Miércoles,4.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,18:00-20:00,Jueves,3.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,18:00-20:00,Viernes,3.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Electrónica,18:00-20:00,Sábado,1.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,06:00-08:00,Lunes,3.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,06:00-08:00,Martes,3.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,06:00-08:00,Miércoles,4.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,06:00-08:00,Jueves,3.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,06:00-08:00,Viernes,3.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,06:00-08:00,Sábado,1.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,08:00-10:00,Lunes,5.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,08:00-10:00,Martes,6.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,08:00-10:00,Miércoles,6.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,08:00-10:00,Jueves,5.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,08:00-10:00,Viernes,5.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,08:00-10:00,Sábado,1.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,10:00-12:00,Lunes,6.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,10:00-12:00,Martes,7.9
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,10:00-12:00,Miércoles,7.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,10:00-12:00,Jueves,9.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,10:00-12:00,Viernes,5.0
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,10:00-12:00,Sábado,3.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,14:00-16:00,Lunes,6.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,14:00-16:00,Martes,7.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,14:00-16:00,Miércoles,7.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,14:00-16:00,Jueves,4.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,14:00-16:00,Viernes,4.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,14:00-16:00,Sábado,1.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,16:00-18:00,Lunes,7.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,16:00-18:00,Martes,7.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,16:00-18:00,Miércoles,6.2
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,16:00-18:00,Jueves,8.7
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,16:00-18:00,Viernes,4.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,16:00-18:00,Sábado,2.3
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,18:00-20:00,Lunes,4.8
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,18:00-20:00,Martes,3.4
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,18:00-20:00,Miércoles,5.1
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,18:00-20:00,Jueves,5.5
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,18:00-20:00,Viernes,2.6
+2024-1,Ingeniería Civil,254,35,3.67,Lab Cómputo,18:00-20:00,Sábado,1.5

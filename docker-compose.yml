@@ -1,0 +1,29 @@
+services:
+  grafana:
+    image: grafana/grafana-oss:11.2.2
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_INSTALL_PLUGINS: grafana-athena-datasource
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?defina GRAFANA_ADMIN_PASSWORD en .env}
+      # HU-04: acceso por link, solo lectura y sin instalar nada.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/indicadores.json
+      # Variables usadas en grafana/provisioning/datasources/athena.yaml
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      ATHENA_WORKGROUP: ${ATHENA_WORKGROUP:?defina ATHENA_WORKGROUP en .env}
+      ATHENA_DATABASE: ${ATHENA_DATABASE:-indicadores_estudiantiles}
+      ATHENA_OUTPUT: ${ATHENA_OUTPUT:?defina ATHENA_OUTPUT en .env}
+      # Las credenciales salen del rol de la instancia EC2 (nunca se escriben aquí).
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  grafana-data:

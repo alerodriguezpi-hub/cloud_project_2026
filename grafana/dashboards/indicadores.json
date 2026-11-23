@@ -1,0 +1,258 @@
+{
+  "uid": "indicadores-estudiantiles",
+  "title": "Indicadores estudiantiles",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "",
+  "time": {
+    "from": "now-5y",
+    "to": "now"
+  },
+  "tags": [
+    "GTN-2026-2",
+    "proyecto-5"
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Evolución de la deserción por semestre (%)",
+      "description": "HU-02: tasa de deserción = desertores / matriculados por programa y semestre.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-athena-datasource",
+        "uid": "athena-indicadores"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-athena-datasource",
+            "uid": "athena-indicadores"
+          },
+          "rawSQL": "WITH base AS (\n  SELECT periodo, programa, MAX(matriculados) AS matriculados, MAX(desertores) AS desertores\n  FROM indicadores_estudiantiles.indicadores\n  GROUP BY periodo, programa\n)\nSELECT\n  CAST(date_parse(concat(substr(periodo, 1, 4), IF(substr(periodo, 6, 1) = '1', '-01-01', '-07-01')), '%Y-%m-%d') AS timestamp) AS fecha,\n  periodo,\n  programa,\n  matriculados,\n  desertores,\n  ROUND(100.0 * desertores / matriculados, 2) AS tasa_desercion_pct\nFROM base\nORDER BY periodo, programa;",
+          "format": 0,
+          "connectionArgs": {
+            "catalog": "__default",
+            "database": "__default",
+            "region": "__default"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "showPoints": "always"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "last"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Uso de laboratorios por franja horaria y día (horas, último periodo)",
+      "description": "HU-03: mapa de calor franja x día; más rojo = más horas de uso.",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-athena-datasource",
+        "uid": "athena-indicadores"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-athena-datasource",
+            "uid": "athena-indicadores"
+          },
+          "rawSQL": "SELECT\n  franja_horaria,\n  dia,\n  ROUND(SUM(horas_uso), 1) AS horas_uso_total\nFROM indicadores_estudiantiles.indicadores\nWHERE periodo = (SELECT MAX(periodo) FROM indicadores_estudiantiles.indicadores)\nGROUP BY franja_horaria, dia\nORDER BY franja_horaria, dia;",
+          "format": 1,
+          "connectionArgs": {
+            "catalog": "__default",
+            "database": "__default",
+            "region": "__default"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "rowField": "franja_horaria",
+            "columnField": "dia",
+            "valueField": "horas_uso_total",
+            "emptyValue": "null"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "custom": {
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "gradient"
+            }
+          },
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Promedio académico por programa",
+      "description": "",
+      "type": "barchart",
+      "datasource": {
+        "type": "grafana-athena-datasource",
+        "uid": "athena-indicadores"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-athena-datasource",
+            "uid": "athena-indicadores"
+          },
+          "rawSQL": "SELECT\n  periodo,\n  programa,\n  ROUND(MAX(promedio), 2) AS promedio\nFROM indicadores_estudiantiles.indicadores\nGROUP BY periodo, programa\nORDER BY periodo, programa;",
+          "format": 1,
+          "connectionArgs": {
+            "catalog": "__default",
+            "database": "__default",
+            "region": "__default"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "rowField": "periodo",
+            "columnField": "programa",
+            "valueField": "promedio",
+            "emptyValue": "null"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 2.5,
+          "max": 5,
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "periodo\\programa",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "barWidth": 0.8
+      }
+    },
+    {
+      "id": 4,
+      "title": "Horas de uso por laboratorio (último periodo)",
+      "description": "",
+      "type": "barchart",
+      "datasource": {
+        "type": "grafana-athena-datasource",
+        "uid": "athena-indicadores"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-athena-datasource",
+            "uid": "athena-indicadores"
+          },
+          "rawSQL": "SELECT\n  laboratorio,\n  ROUND(SUM(horas_uso), 1) AS horas_uso_total\nFROM indicadores_estudiantiles.indicadores\nWHERE periodo = (SELECT MAX(periodo) FROM indicadores_estudiantiles.indicadores)\nGROUP BY laboratorio\nORDER BY horas_uso_total DESC;",
+          "format": 1,
+          "connectionArgs": {
+            "catalog": "__default",
+            "database": "__default",
+            "region": "__default"
+          }
+        }
+      ],
+      "transformations": [],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "laboratorio",
+        "orientation": "horizontal",
+        "legend": {
+          "showLegend": false
+        },
+        "barWidth": 0.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+apiVersion: 1
+
+datasources:
+  - name: Athena
+    uid: athena-indicadores
+    type: grafana-athena-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      authType: default # usa el rol de la instancia EC2 (AWS SDK default chain)
+      defaultRegion: ${AWS_REGION}
+      catalog: AwsDataCatalog
+      database: ${ATHENA_DATABASE}
+      workgroup: ${ATHENA_WORKGROUP}
+      outputLocation: ${ATHENA_OUTPUT}
