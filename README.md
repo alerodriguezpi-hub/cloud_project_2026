@@ -36,6 +36,7 @@ flowchart LR
   GR -->|link solo lectura| U[Coordinador / Comité]
 ```
 
+Diagrama editable para la exposición (draw.io): [docs/diagrama_arquitectura.drawio](docs/diagrama_arquitectura.drawio).
 Decisiones justificadas y revisión contra los 6 pilares: [docs/arquitectura.md](docs/arquitectura.md).
 Modelo de datos: [docs/modelo_datos.md](docs/modelo_datos.md).
 

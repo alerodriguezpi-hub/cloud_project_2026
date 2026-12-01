@@ -1,0 +1,130 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arq" name="Arquitectura">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="titulo" value="Proyecto 5 · Dashboard de indicadores estudiantiles (GTN 2026-2)" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="5" width="800" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Actores -->
+        <mxCell id="asistente" value="Asistente" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="100" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="comite" value="Coordinador / Comité" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="420" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="dev" value="Desarrollador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="580" width="30" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- CI/CD fuera de AWS -->
+        <mxCell id="github" value="GitHub&lt;br&gt;(ramas + PR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#24292F;fontColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="590" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="jenkins" value="Jenkins&lt;br&gt;lint · test · build" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D33833;fontColor=#ffffff;strokeColor=#9A1F1B;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="590" width="100" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Grupo AWS Cloud -->
+        <mxCell id="aws" value="AWS Cloud (us-east-1)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="40" width="1030" height="680" as="geometry"/>
+        </mxCell>
+
+        <!-- Pipeline de datos -->
+        <mxCell id="s3raw" value="S3 raw/&lt;br&gt;(CSV)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="490" y="110" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lambda" value="Lambda&lt;br&gt;valida + Parquet" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="650" y="110" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3cur" value="S3 curated/&lt;br&gt;(Parquet por periodo)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="820" y="110" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="glue" value="Glue Catalog&lt;br&gt;tabla indicadores" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#945DF2;gradientDirection=north;fillColor=#5A30B5;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;" vertex="1" parent="1">
+          <mxGeometry x="990" y="110" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="athena" value="Athena&lt;br&gt;workgroup" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#945DF2;gradientDirection=north;fillColor=#5A30B5;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="110" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rejected" value="S3 rejected/&lt;br&gt;(CSV inválido)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="270" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="eb" value="EventBridge&lt;br&gt;refresco programado" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F34482;gradientDirection=north;fillColor=#BC1356;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="1">
+          <mxGeometry x="820" y="260" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- IaC -->
+        <mxCell id="cfn" value="CloudFormation&lt;br&gt;iac/main.yaml" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F34482;gradientDirection=north;fillColor=#BC1356;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" vertex="1" parent="1">
+          <mxGeometry x="490" y="560" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Subred + EC2 + Docker -->
+        <mxCell id="subred" value="Subred pública · EC2 t3.micro" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#248814;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="380" width="420" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="ec2" value="EC2" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="450" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="docker" value="&lt;b&gt;Docker&lt;/b&gt;&lt;br&gt;Grafana + plugin Athena&lt;br&gt;dashboard de 4 gráficas · :3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2496ED;fontColor=#ffffff;strokeColor=#1A6FB0;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="440" width="270" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="sg" value="Security group: solo 3000/tcp (sin SSH)" style="text;html=1;align=left;fontSize=11;fontColor=#248814;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="620" width="350" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Flechas: datos -->
+        <mxCell id="e1" value="1. sube CSV" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="asistente" target="s3raw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="2. evento" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="s3raw" target="lambda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="3. Parquet" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="lambda" target="s3cur">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="4. tabla" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="s3cur" target="glue">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="5. SQL" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="glue" target="athena">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="6. consulta (rol de la instancia)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeWidth=2;" edge="1" parent="1" source="athena" target="docker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="HTTP :3000 (solo lectura)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeWidth=2;" edge="1" parent="1" source="comite" target="subred">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="400" y="450"/><mxPoint x="400" y="490"/><mxPoint x="980" y="490"/><mxPoint x="980" y="525"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="inválido" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;dashed=1;strokeColor=#b85450;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lambda" target="rejected">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="reprocesa raw/" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;dashed=1;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="eb" target="lambda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Flechas: CI/CD -->
+        <mxCell id="c1" value="push / PR" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="dev" target="github">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="webhook" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="github" target="jenkins">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="deploy" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;" edge="1" parent="1" source="jenkins" target="cfn">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="crea toda la infraestructura (IaC)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;dashed=1;" edge="1" parent="1" source="cfn" target="subred">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Leyenda -->
+        <mxCell id="ley" value="Tags en todos los recursos: Curso=GTN-2026-2 · Equipo · Proyecto=5 · Ambiente=lab" style="text;html=1;align=left;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="450" y="690" width="600" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
