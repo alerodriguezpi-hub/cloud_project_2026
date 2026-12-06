@@ -153,6 +153,24 @@ Resources:
         - { Key: Proyecto, Value: "5" }
         - { Key: Ambiente, Value: lab }
 
+  AthenaResultsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref AthenaResultsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: SoloTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt AthenaResultsBucket.Arn
+              - !Sub "${AthenaResultsBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
   # ---------------------------------------------------------------- Roles (solo si no hay LabRole)
   LambdaRolePropio:
     Type: AWS::IAM::Role
