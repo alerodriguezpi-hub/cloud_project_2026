@@ -17,6 +17,8 @@ flowchart LR
 
 ## Decisiones y justificación
 
+> Tabla completa con alternativas descartadas y pilar asociado (formato de la rúbrica): [decisiones.md](decisiones.md).
+
 | Requisito | Decisión | Justificación |
 |---|---|---|
 | Actualización automática (HU-01) | S3 → Lambda por evento | Sin servidores ni pasos manuales; el costo es por invocación. |
@@ -31,8 +33,8 @@ flowchart LR
 ## Revisión contra los 6 pilares (Well-Architected)
 
 1. **Excelencia operativa:** IaC completa, pipeline Jenkins (lint → pruebas → imagen → deploy), tags obligatorios, logs de
-   Lambda en CloudWatch. *Brecha:* sin alarmas; añadir una alarma de errores de Lambda.
-2. **Seguridad:** buckets con bloqueo de acceso público, cifrado SSE-S3 y política de solo-TLS; sin SSH abierto (solo 3000/tcp);
+   Lambda en CloudWatch y alarma de errores de la Lambda (`AlarmaErroresLambda`, correo opcional por SNS).
+2. **Seguridad:** buckets con bloqueo de acceso público, cifrado SSE-S3 y política de solo-TLS; sin SSH abierto (solo 80/tcp; 8080 solo desde la IP del equipo si se instala Jenkins);
    IMDSv2 obligatorio; EBS cifrado; roles propios de mínimo privilegio cuando no hay LabRole. *Brecha:* con `LabRole` los
    permisos son amplios (restricción de Academy) y Grafana es público por HTTP: restrinja `AllowedCidr` o ponga HTTPS.
 3. **Fiabilidad:** servicios administrados (S3, Lambda, Athena) y datos regenerables desde `raw/`. *Brecha:* una sola EC2
