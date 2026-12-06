@@ -12,7 +12,9 @@ flowchart LR
   C --> G[Glue Catalog<br/>tabla indicadores]
   G --> AT[Athena<br/>workgroup]
   AT --> GR[Grafana en EC2 t3.micro<br/>Docker]
-  GR -->|link solo lectura| U[Coordinador / Comité]
+  GR -->|link solo lectura, puerto 80| U[Coordinador / Comité]
+  L -.->|errores| CW[CloudWatch<br/>alarma + SNS opcional]
+  J[Jenkins<br/>Lab 04] -.->|docker compose| GR
 ```
 
 ## Decisiones y justificación
