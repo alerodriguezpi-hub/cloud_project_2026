@@ -22,7 +22,7 @@ el tag `Proyecto=5` (y `Equipo=grupo9`).
 
 **Optimizaciones aplicadas:**
 - Grafana OSS en EC2 en lugar de QuickSight (≈ 24 USD/mes por autor).
-- Parquet + partición por periodo + partition projection (sin crawler): cada consulta escanea lo mínimo.
+- Parquet + partición por periodo + registro en Glue por la Lambda: cada consulta escanea lo mínimo.
 - Workgroup de Athena con corte de 1 GB por consulta y resultados que expiran a los 7 días.
 - VPC sin NAT Gateway (≈ 32 USD/mes evitados) y sin IP elástica.
 - EC2 apagada fuera de horario (la mayor palanca: de ≈ 12 a ≈ 4 USD/mes).

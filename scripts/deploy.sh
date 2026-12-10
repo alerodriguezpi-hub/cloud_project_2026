@@ -8,6 +8,7 @@
 #   EQUIPO                (obligatoria) nombre del equipo en minúsculas
 #   LAB_ROLE_ARN          ARN de LabRole en AWS Academy (vacío = la plantilla crea roles propios)
 #   GRAFANA_ADMIN_PASSWORD  si falta, se genera una aleatoria y se imprime una sola vez
+#   INSTALAR_JENKINS, JENKINS_CIDR, INSTANCE_TYPE  opciones de la EC2
 #   AWS_REGION            default us-east-1
 # Las credenciales de AWS vienen del entorno/perfil de AWS CLI; este script nunca las guarda.
 set -euo pipefail
@@ -15,6 +16,11 @@ set -euo pipefail
 : "${EQUIPO:?Defina EQUIPO (ej. EQUIPO=mi-equipo)}"
 REGION="${AWS_REGION:-us-east-1}"
 STACK="gtn-${EQUIPO}"
+INSTALAR_JENKINS="${INSTALAR_JENKINS:-false}"
+TIPO_PREDETERMINADO=t3.micro
+if [[ "$INSTALAR_JENKINS" == true ]]; then
+  TIPO_PREDETERMINADO=t3.small
+fi
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ"
 
@@ -51,17 +57,23 @@ aws cloudformation deploy \
   --capabilities CAPABILITY_NAMED_IAM \
   --region "$REGION" \
   --parameter-overrides "Equipo=${EQUIPO}" "LabRoleArn=${LAB_ROLE_ARN:-}" "GrafanaAdminPassword=${GRAFANA_ADMIN_PASSWORD}" \
+    "InstalarJenkins=${INSTALAR_JENKINS}" "JenkinsCidr=${JENKINS_CIDR:-127.0.0.1/32}" \
+    "InstanceType=${INSTANCE_TYPE:-$TIPO_PREDETERMINADO}" \
   --tags Curso=GTN-2026-2 "Equipo=${EQUIPO}" Proyecto=5 Ambiente=lab
 
 echo ">> Publicando configuración de Grafana (la EC2 la sincroniza cada 5 min)"
 BUCKET="$(aws cloudformation describe-stacks --stack-name "$STACK" --region "$REGION" \
   --query "Stacks[0].Outputs[?OutputKey=='BucketDatos'].OutputValue" --output text)"
-aws s3 cp docker-compose.yml "s3://${BUCKET}/_config/docker-compose.yml" --region "$REGION"
 aws s3 sync grafana/ "s3://${BUCKET}/_config/grafana/" --delete --region "$REGION"
+aws s3 cp docker-compose.yml "s3://${BUCKET}/_config/docker-compose.yml" --region "$REGION"
 
 echo ">> Datos de ejemplo (HU-01: subir CSV dispara Lambda -> Parquet)"
 python3 scripts/generar_datos.py --salida data >/dev/null
-aws s3 cp data/ "s3://${BUCKET}/raw/" --recursive --exclude "*" --include "indicadores_*.csv" --region "$REGION"
+for csv in data/indicadores_*.csv; do
+  if ! aws s3api head-object --bucket "$BUCKET" --key "raw/${csv##*/}" --region "$REGION" >/dev/null 2>&1; then
+    aws s3 cp "$csv" "s3://${BUCKET}/raw/" --region "$REGION"
+  fi
+done
 
 echo
 aws cloudformation describe-stacks --stack-name "$STACK" --region "$REGION" \

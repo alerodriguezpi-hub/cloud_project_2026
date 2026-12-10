@@ -51,10 +51,20 @@ pipeline {
     }
 
     stage('Deploy local en EC2 (docker compose)') {
-      when { expression { return params.DESPLIEGUE_LOCAL } }
+      when {
+        allOf {
+          branch 'main'
+          expression { return params.DESPLIEGUE_LOCAL }
+        }
+      }
       steps {
         // /opt/grafana tiene el .env que generó el UserData (credenciales por rol de instancia, nada en el repo).
         sh '''
+          for i in $(seq 1 65); do
+            [ -f /opt/grafana/.bootstrap-complete ] && break
+            sleep 5
+          done
+          test -f /opt/grafana/.bootstrap-complete
           cp docker-compose.yml /opt/grafana/docker-compose.yml
           rm -rf /opt/grafana/grafana && cp -r grafana /opt/grafana/grafana
           cd /opt/grafana && docker compose --env-file .env up -d --force-recreate
@@ -81,7 +91,7 @@ pipeline {
   }
 
   post {
-    success { echo 'Despliegue OK: tablero disponible en http://<ip-publica> (puerto 80)' }
+    success { echo 'Las etapas habilitadas finalizaron correctamente' }
     failure { echo 'Pipeline falló: revisar la etapa en rojo y los logs' }
     always { cleanWs() }
   }

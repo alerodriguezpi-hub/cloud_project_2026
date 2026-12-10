@@ -35,7 +35,12 @@ aws cloudformation deploy --template-file build/main.packaged.yaml --stack-name 
   --capabilities CAPABILITY_NAMED_IAM \
   --parameter-overrides Equipo=grupo9 LabRoleArn=<arn> GrafanaAdminPassword=<clave>
 ```
-Con Jenkins (Lab 04): añadir `InstalarJenkins=true JenkinsCidr=<su-ip>/32 InstanceType=t3.small` a `--parameter-overrides`.
+Con Jenkins (Lab 04), ejecutar el mismo script con `INSTALAR_JENKINS=true JENKINS_CIDR=<su-ip>/32`.
+Por defecto, el script elige `t3.small` en ese modo. La EC2 reintenta la carga inicial de Grafana cada cinco minutos hasta iniciar el contenedor.
+
+La Lambda necesita `glue:GetTable` y `glue:CreatePartition` con el rol de ejecución. Si se actualiza un stack que usaba
+proyección, el próximo reproceso de EventBridge registra en Glue los semestres históricos desde `raw/`.
+La tabla puede mostrar resultados parciales hasta que se complete ese reproceso.
 
 ## Detener (ahorro diario)
 ```bash

@@ -24,7 +24,7 @@ flowchart LR
 | Requisito | Decisión | Justificación |
 |---|---|---|
 | Actualización automática (HU-01) | S3 → Lambda por evento | Sin servidores ni pasos manuales; el costo es por invocación. |
-| Costo por consulta bajo | Parquet + partición por periodo + partition projection | Athena lee solo columnas y periodos necesarios; sin crawler ni `MSCK REPAIR`. |
+| Costo por consulta bajo | Parquet + partición por periodo registrada en Glue | Athena lee solo columnas y periodos necesarios; sin crawler ni `MSCK REPAIR`. |
 | Presupuesto ≤ 12 USD | Grafana en EC2 t3.micro, no QuickSight | QuickSight ≈ 24 USD/mes por autor. Grafana cumple además el requisito de Docker. |
 | Acceso por link (HU-04) | Grafana con rol anónimo *Viewer* | Sin instalar nada; admin protegido con contraseña. |
 | Reproducibilidad | Todo en `iac/main.yaml` + `scripts/deploy.sh` | Un solo comando; cada cambio pasa por PR y `cfn-lint`. |

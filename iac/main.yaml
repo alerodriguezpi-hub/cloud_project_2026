@@ -196,6 +196,12 @@ Resources:
               - Effect: Allow
                 Action: s3:ListBucket
                 Resource: !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-datos
+              - Effect: Allow
+                Action: [glue:GetTable, glue:CreatePartition]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:catalog
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:database/indicadores_estudiantiles
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:table/indicadores_estudiantiles/indicadores
       Tags:
         - { Key: Curso, Value: GTN-2026-2 }
         - { Key: Equipo, Value: !Ref Equipo }
@@ -272,6 +278,8 @@ Resources:
       Environment:
         Variables:
           CURATED_PREFIX: curated
+          GLUE_DATABASE: !Ref GlueDatabase
+          GLUE_TABLE: !Ref GlueTable
           DATA_BUCKET: !Sub gtn-${Equipo}-${AWS::AccountId}-datos
       Tags:
         - { Key: Curso, Value: GTN-2026-2 }
@@ -372,10 +380,6 @@ Resources:
         Parameters:
           classification: parquet
           parquet.compression: SNAPPY
-          projection.enabled: "true"
-          projection.periodo.type: enum
-          projection.periodo.values: "2022-1,2022-2,2023-1,2023-2,2024-1,2024-2,2025-1,2025-2,2026-1,2026-2"
-          storage.location.template: !Sub "s3://gtn-${Equipo}-${AWS::AccountId}-datos/curated/periodo=${!periodo}/"
         PartitionKeys:
           - { Name: periodo, Type: string }
         StorageDescriptor:
@@ -524,6 +528,7 @@ Resources:
             Encrypted: true
       MetadataOptions:
         HttpTokens: required
+        HttpPutResponseHopLimit: 2 # Grafana obtiene las credenciales del rol desde la red Docker.
       Tags:
         - { Key: Name, Value: !Sub "gtn-${Equipo}-grafana" }
         - { Key: Curso, Value: GTN-2026-2 }
@@ -555,14 +560,22 @@ Resources:
           cat > /usr/local/bin/grafana-sync.sh <<'SYNCEOF'
           #!/bin/bash
           set -euo pipefail
+          if [ "${InstalarJenkins}" = "true" ] && [ -f /opt/grafana/.bootstrap-complete ]; then
+            exit 0
+          fi
           aws s3 sync s3://gtn-${Equipo}-${AWS::AccountId}-datos/_config/ /opt/grafana/ --exclude ".env" --region ${AWS::Region}
           cd /opt/grafana
-          [ -f docker-compose.yml ] && docker compose --env-file .env up -d
+          [ -f docker-compose.yml ] || exit 0
+          docker compose --env-file .env up -d
+          if [ "${InstalarJenkins}" = "true" ]; then
+            chown -R jenkins:jenkins docker-compose.yml grafana
+          fi
+          touch .bootstrap-complete
           SYNCEOF
           chmod +x /usr/local/bin/grafana-sync.sh
 
           if [ "${InstalarJenkins}" = "true" ]; then
-            # Lab 04: Jenkins en la EC2 del proyecto; el pipeline despliega con docker compose (sin cron).
+            # Lab 04: Jenkins gestiona las actualizaciones posteriores al arranque.
             if [ ! -f /swapfile ]; then
               fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
               echo "/swapfile swap swap defaults 0 0" >> /etc/fstab
@@ -574,11 +587,9 @@ Resources:
             usermod -aG docker jenkins
             chgrp -R jenkins /opt/grafana && chmod 775 /opt/grafana && chmod 640 /opt/grafana/.env
             systemctl enable --now jenkins
-            /usr/local/bin/grafana-sync.sh || true
-          else
-            echo "*/5 * * * * root /usr/local/bin/grafana-sync.sh >> /var/log/grafana-sync.log 2>&1" > /etc/cron.d/grafana-sync
-            /usr/local/bin/grafana-sync.sh || true
           fi
+          echo "*/5 * * * * root /usr/local/bin/grafana-sync.sh >> /var/log/grafana-sync.log 2>&1" > /etc/cron.d/grafana-sync
+          /usr/local/bin/grafana-sync.sh || true
 
 Outputs:
   BucketDatos:
@@ -586,7 +597,7 @@ Outputs:
     Value: !Ref DataBucket
   ComandoSubirCsv:
     Description: Comando para alimentar el tablero (HU-01).
-    Value: !Sub aws s3 cp data/indicadores_2024-2.csv s3://${DataBucket}/raw/
+    Value: !Sub aws s3 cp build/demo/indicadores_2026-2.csv s3://${DataBucket}/raw/
   AthenaWorkGroupName:
     Value: !Ref AthenaWorkGroup
   GlueDatabaseName:

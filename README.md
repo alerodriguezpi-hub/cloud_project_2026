@@ -58,7 +58,7 @@ Decisiones justificadas y revisión contra los 6 pilares: [docs/decisiones.md](d
 |---|---|---|---|
 | Visualización | Grafana OSS en EC2 t3.micro (Docker) | Amazon QuickSight | QuickSight ≈ 24 USD/mes por autor rompe el tope de 12 USD |
 | Procesamiento | Lambda por evento de S3 | Script manual / Glue Job | El asistente solo sube el CSV; costo por invocación |
-| Formato de datos | Parquet particionado + partition projection | CSV + crawler de Glue | Menor costo por consulta y sin pasos manuales |
+| Formato de datos | Parquet particionado + registro en Glue | CSV + crawler de Glue | Menor costo por consulta y sin pasos manuales |
 | Acceso del comité | Rol anónimo *Viewer* en el puerto 80 | Usuarios de Grafana / VPN | Link directo, sin instalar nada y sin poder editar |
 | Infraestructura | CloudFormation (`iac/main.yaml`) | Consola manual | Reproducible desde cero y revisada por PR + `cfn-lint` |
 
@@ -110,8 +110,12 @@ Grafana queda disponible unos minutos después en la salida `GrafanaUrl` del sta
 ### Demo (sustentación)
 
 1. Abrir `GrafanaUrl` (puerto 80) → se ven las 4 gráficas.
-2. Generar/subir un CSV nuevo: `aws s3 cp data/indicadores_2024-2.csv s3://<BucketDatos>/raw/`
-3. La Lambda convierte a Parquet; recargar el tablero y ver el cambio. Si el CSV es inválido aparece en `rejected/`.
+2. Elegir un semestre que aún no aparezca. Por ejemplo, en Bash:
+   ```bash
+   python scripts/generar_datos.py --periodo 2026-2 --salida build/demo
+   aws s3 cp build/demo/indicadores_2026-2.csv s3://<BucketDatos>/raw/
+   ```
+3. La Lambda convierte a Parquet y registra el semestre en Glue. Recargar el tablero y confirmar que aparece el nuevo periodo. Si el CSV es inválido aparece en `rejected/`.
 4. Reto extra: la regla de EventBridge reprocesa `raw/` cada día (`RefreshSchedule`).
 
 ## Equipo: lo que se hace a mano
@@ -123,7 +127,7 @@ Crear el repo desde la plantilla (`gtn-proyecto-<nombre>`), ramas + PRs (nada di
 
 | Elemento | Estado |
 |---|---|
-| Generador de datos y Lambda (13 pruebas, moto) | ✅ pasan en local |
+| Generador de datos y Lambda (14 pruebas, moto) | ✅ pasan en local |
 | `cfn-lint` de `iac/main.yaml` | ✅ sin errores (solo W3002 esperado, ignorado de forma explícita) |
 | Despliegue real en AWS Academy | ⚠️ **no probado** (sin credenciales en este entorno) |
 | Dashboard de Grafana contra Athena real | ⚠️ **no probado** |

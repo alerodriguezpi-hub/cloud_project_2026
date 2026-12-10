@@ -3,6 +3,7 @@
 Se dispara con eventos ObjectCreated de S3 sobre el prefijo `raw/`.
 Variables de entorno (opcionales):
     CURATED_PREFIX  prefijo de salida (default: "curated")
+    GLUE_DATABASE, GLUE_TABLE  catálogo donde se registran los semestres
 """
 from __future__ import annotations
 
@@ -71,10 +72,16 @@ def validar_y_limpiar(df: pd.DataFrame) -> pd.DataFrame:
     return limpio
 
 
-def procesar_objeto(s3, bucket: str, key: str) -> list[str]:
+def procesar_objeto(s3, bucket: str, key: str, glue=None) -> list[str]:
     """Procesa un objeto CSV y devuelve las claves Parquet escritas."""
     cuerpo = s3.get_object(Bucket=bucket, Key=key)["Body"].read()
     df = validar_y_limpiar(pd.read_csv(io.BytesIO(cuerpo)))
+
+    database = os.environ.get("GLUE_DATABASE")
+    table = os.environ.get("GLUE_TABLE")
+    if database and table:
+        glue = glue or boto3.client("glue")
+        descriptor = glue.get_table(DatabaseName=database, Name=table)["Table"]["StorageDescriptor"]
 
     escritas = []
     for periodo, grupo in df.groupby("periodo"):
@@ -83,6 +90,19 @@ def procesar_objeto(s3, bucket: str, key: str) -> list[str]:
         # La partición vive en la ruta; se omite la columna del archivo.
         grupo.drop(columns=["periodo"]).to_parquet(buf, index=False, engine="pyarrow")
         s3.put_object(Bucket=bucket, Key=destino, Body=buf.getvalue())
+        if database and table:
+            location = f"s3://{bucket}/{destino.rsplit('/', 1)[0]}/"
+            try:
+                glue.create_partition(
+                    DatabaseName=database,
+                    TableName=table,
+                    PartitionInput={
+                        "Values": [periodo],
+                        "StorageDescriptor": {**descriptor, "Location": location},
+                    },
+                )
+            except glue.exceptions.AlreadyExistsException:
+                pass
         escritas.append(destino)
         logger.info("Escrito s3://%s/%s (%d filas)", bucket, destino, len(grupo))
     return escritas
@@ -93,11 +113,11 @@ def _registros_de_reproceso(s3, bucket: str) -> list[dict[str, Any]]:
     registros = []
     for pagina in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="raw/"):
         for obj in pagina.get("Contents", []):
-            registros.append({"s3": {"bucket": {"name": bucket}, "object": {"key": obj["Key"]}}})
+            registros.append({"s3": {"bucket": {"name": bucket}, "object": {"key": urllib.parse.quote_plus(obj["Key"])}}})
     return registros
 
 
-def lambda_handler(event: dict[str, Any], context: Any = None, s3=None) -> dict[str, Any]:
+def lambda_handler(event: dict[str, Any], context: Any = None, s3=None, glue=None) -> dict[str, Any]:
     s3 = s3 or boto3.client("s3")
     resultado: dict[str, list[str]] = {}
     registros = event.get("Records", [])
@@ -111,7 +131,7 @@ def lambda_handler(event: dict[str, Any], context: Any = None, s3=None) -> dict[
             logger.info("Ignorado: %s", key)
             continue
         try:
-            resultado[key] = procesar_objeto(s3, bucket, key)
+            resultado[key] = procesar_objeto(s3, bucket, key, glue)
         except ValidacionError as exc:
             # Un CSV inválido se copia a rejected/ junto con el motivo; no se reintenta.
             logger.error("CSV rechazado %s: %s", key, exc)
