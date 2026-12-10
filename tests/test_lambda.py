@@ -160,3 +160,29 @@ def test_handler_ignora_objetos_fuera_de_raw_o_no_csv(s3):
     s3.put_object(Bucket=BUCKET, Key="raw/nota.txt", Body=b"hola")
     assert handler.lambda_handler(_evento("curated/x.csv"), s3=s3) == {"procesados": {}}
     assert handler.lambda_handler(_evento("raw/nota.txt"), s3=s3) == {"procesados": {}}
+
+
+def test_handler_registra_semestre_nuevo_en_glue_sin_duplicar(s3, datos, monkeypatch):
+    glue = boto3.client("glue", region_name="us-east-1")
+    glue.create_database(DatabaseInput={"Name": "indicadores_estudiantiles"})
+    glue.create_table(
+        DatabaseName="indicadores_estudiantiles",
+        TableInput={
+            "Name": "indicadores",
+            "PartitionKeys": [{"Name": "periodo", "Type": "string"}],
+            "StorageDescriptor": {"Columns": [{"Name": "programa", "Type": "string"}]},
+        },
+    )
+    monkeypatch.setenv("GLUE_DATABASE", "indicadores_estudiantiles")
+    monkeypatch.setenv("GLUE_TABLE", "indicadores")
+    key = "raw/indicadores_2027-1.csv"
+    s3.put_object(Bucket=BUCKET, Key=key, Body=_csv(datos["2024-2"].assign(periodo="2027-1")))
+
+    handler.lambda_handler(_evento(key), s3=s3, glue=glue)
+    handler.lambda_handler(_evento(key), s3=s3, glue=glue)
+
+    partitions = glue.get_partitions(
+        DatabaseName="indicadores_estudiantiles", TableName="indicadores"
+    )["Partitions"]
+    assert [partition["Values"] for partition in partitions] == [["2027-1"]]
+    assert partitions[0]["StorageDescriptor"]["Location"] == f"s3://{BUCKET}/curated/periodo=2027-1/"

@@ -15,7 +15,7 @@ Presupuesto objetivo: **≤ 12 USD/mes**. Precios de referencia `us-east-1` (on-
 | EventBridge (regla programada) | 1 invocación/día | 0.00 |
 | Glue Data Catalog | 1 base + 1 tabla (primer millón de objetos gratis) | 0.00 |
 | Athena | ~2 000 consultas/mes (ver abajo) | ~0.10 |
-| CloudWatch Logs | logs de Lambda, pocos KB | ~0.01 |
+| CloudWatch Logs + 1 alarma | logs de Lambda, pocos KB; 10 alarmas gratis | ~0.01 |
 | **Total 24×7** | | **≈ 12.0** |
 | **Total con EC2 apagada fuera de uso** (10 h/día, 22 días ≈ 220 h) | EC2 2.29 + IPv4 1.10 + EBS 0.64 + resto 0.11 | **≈ 4.1** |
 
@@ -48,6 +48,12 @@ puede costar más de ~0.005 USD) y los resultados expiran a los 7 días.
   costaría ~3.6 USD/mes con la instancia apagada).
 - Mantener Parquet + particiones; no volver a consultar los CSV de `raw/` desde Athena.
 - Si algo cambia (nueva instancia, nuevo servicio), actualizar esta tabla y el README.
+
+## Escenario con Jenkins en la EC2 (Lab 04)
+
+Si se despliega con `InstalarJenkins=true` se recomienda `t3.small` (0.0208 USD/h): ≈ 6.4 USD/mes apagando la
+instancia fuera de uso (220 h), pero ≈ 19.5 USD/mes a 24×7, que **rompe el presupuesto**. Por eso Jenkins se usa
+solo en las sesiones de trabajo. Resumen estimado vs real en [costos.md](costos.md).
 
 ## Verificación pendiente
 

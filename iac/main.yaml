@@ -53,10 +53,28 @@ Parameters:
     Type: String
     Default: ENABLED
     AllowedValues: [ENABLED, DISABLED]
+  InstalarJenkins:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: >-
+      Lab 04 - instala Jenkins (puerto 8080) en la misma EC2 para que despliegue el contenedor con docker compose.
+      Con Jenkins se recomienda InstanceType=t3.small (Jenkins necesita ~1 GB de RAM); ver docs/costos.md.
+  JenkinsCidr:
+    Type: String
+    Default: 127.0.0.1/32
+    Description: CIDR con acceso a Jenkins (8080). Use su IP pública /32; el valor por defecto lo deja cerrado.
+    AllowedPattern: "^([0-9]{1,3}\\.){3}[0-9]{1,3}/[0-9]{1,2}$"
+  AlarmEmail:
+    Type: String
+    Default: ""
+    Description: Correo que recibe la alarma de errores de la Lambda (vacío = la alarma solo queda en CloudWatch).
 
 Conditions:
   UsarLabRole: !Not [!Equals [!Ref LabRoleArn, ""]]
   CrearRoles: !Equals [!Ref LabRoleArn, ""]
+  ConJenkins: !Equals [!Ref InstalarJenkins, "true"]
+  ConCorreoAlarma: !Not [!Equals [!Ref AlarmEmail, ""]]
 
 Resources:
   # ---------------------------------------------------------------- Almacenamiento (S3)
@@ -135,6 +153,24 @@ Resources:
         - { Key: Proyecto, Value: "5" }
         - { Key: Ambiente, Value: lab }
 
+  AthenaResultsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref AthenaResultsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: SoloTLS
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt AthenaResultsBucket.Arn
+              - !Sub "${AthenaResultsBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
   # ---------------------------------------------------------------- Roles (solo si no hay LabRole)
   LambdaRolePropio:
     Type: AWS::IAM::Role
@@ -160,6 +196,12 @@ Resources:
               - Effect: Allow
                 Action: s3:ListBucket
                 Resource: !Sub arn:aws:s3:::gtn-${Equipo}-${AWS::AccountId}-datos
+              - Effect: Allow
+                Action: [glue:GetTable, glue:CreatePartition]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:catalog
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:database/indicadores_estudiantiles
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:table/indicadores_estudiantiles/indicadores
       Tags:
         - { Key: Curso, Value: GTN-2026-2 }
         - { Key: Equipo, Value: !Ref Equipo }
@@ -236,6 +278,8 @@ Resources:
       Environment:
         Variables:
           CURATED_PREFIX: curated
+          GLUE_DATABASE: !Ref GlueDatabase
+          GLUE_TABLE: !Ref GlueTable
           DATA_BUCKET: !Sub gtn-${Equipo}-${AWS::AccountId}-datos
       Tags:
         - { Key: Curso, Value: GTN-2026-2 }
@@ -264,6 +308,11 @@ Resources:
         - Id: ProcesarCsv
           Arn: !GetAtt ProcesarCsvFunction.Arn
           Input: '{"accion": "reprocesar"}'
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
 
   RefrescoPermission:
     Type: AWS::Lambda::Permission
@@ -272,6 +321,44 @@ Resources:
       Action: lambda:InvokeFunction
       Principal: events.amazonaws.com
       SourceArn: !GetAtt RefrescoProgramado.Arn
+
+  # ---------------------------------------------------------------- Monitoreo (pilar de excelencia operativa)
+  AlarmasTopic:
+    Type: AWS::SNS::Topic
+    Condition: ConCorreoAlarma
+    Properties:
+      TopicName: !Sub gtn-${Equipo}-alarmas
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlarmEmail
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
+  AlarmaErroresLambda:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub gtn-${Equipo}-errores-procesar-csv
+      AlarmDescription: La Lambda procesar-csv falló al menos una vez en 5 minutos (revise rejected/ y CloudWatch Logs).
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ProcesarCsvFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [ConCorreoAlarma, [!Ref AlarmasTopic], !Ref AWS::NoValue]
+      Tags:
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
 
   # ---------------------------------------------------------------- Catálogo y consulta (Glue + Athena)
   GlueDatabase:
@@ -293,10 +380,6 @@ Resources:
         Parameters:
           classification: parquet
           parquet.compression: SNAPPY
-          projection.enabled: "true"
-          projection.periodo.type: enum
-          projection.periodo.values: "2022-1,2022-2,2023-1,2023-2,2024-1,2024-2,2025-1,2025-2,2026-1,2026-2"
-          storage.location.template: !Sub "s3://gtn-${Equipo}-${AWS::AccountId}-datos/curated/periodo=${!periodo}/"
         PartitionKeys:
           - { Name: periodo, Type: string }
         StorageDescriptor:
@@ -403,19 +486,30 @@ Resources:
   GrafanaSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Grafana (3000) de solo lectura; sin SSH (administrar por SSM o consola).
+      GroupDescription: Grafana en puerto 80 (solo lectura); sin SSH (administrar por SSM o consola).
       VpcId: !Ref Vpc
       SecurityGroupIngress:
         - IpProtocol: tcp
-          FromPort: 3000
-          ToPort: 3000
+          FromPort: 80
+          ToPort: 80
           CidrIp: !Ref AllowedCidr
-          Description: Dashboard Grafana
+          Description: Dashboard Grafana (HTTP 80 -> contenedor 3000)
       Tags:
         - { Key: Curso, Value: GTN-2026-2 }
         - { Key: Equipo, Value: !Ref Equipo }
         - { Key: Proyecto, Value: "5" }
         - { Key: Ambiente, Value: lab }
+
+  JenkinsIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: ConJenkins
+    Properties:
+      GroupId: !Ref GrafanaSecurityGroup
+      IpProtocol: tcp
+      FromPort: 8080
+      ToPort: 8080
+      CidrIp: !Ref JenkinsCidr
+      Description: Jenkins (Lab 04), solo desde la IP del equipo
 
   GrafanaInstance:
     Type: AWS::EC2::Instance
@@ -434,6 +528,7 @@ Resources:
             Encrypted: true
       MetadataOptions:
         HttpTokens: required
+        HttpPutResponseHopLimit: 2 # Grafana obtiene las credenciales del rol desde la red Docker.
       Tags:
         - { Key: Name, Value: !Sub "gtn-${Equipo}-grafana" }
         - { Key: Curso, Value: GTN-2026-2 }
@@ -465,11 +560,34 @@ Resources:
           cat > /usr/local/bin/grafana-sync.sh <<'SYNCEOF'
           #!/bin/bash
           set -euo pipefail
+          if [ "${InstalarJenkins}" = "true" ] && [ -f /opt/grafana/.bootstrap-complete ]; then
+            exit 0
+          fi
           aws s3 sync s3://gtn-${Equipo}-${AWS::AccountId}-datos/_config/ /opt/grafana/ --exclude ".env" --region ${AWS::Region}
           cd /opt/grafana
-          [ -f docker-compose.yml ] && docker compose --env-file .env up -d
+          [ -f docker-compose.yml ] || exit 0
+          docker compose --env-file .env up -d
+          if [ "${InstalarJenkins}" = "true" ]; then
+            chown -R jenkins:jenkins docker-compose.yml grafana
+          fi
+          touch .bootstrap-complete
           SYNCEOF
           chmod +x /usr/local/bin/grafana-sync.sh
+
+          if [ "${InstalarJenkins}" = "true" ]; then
+            # Lab 04: Jenkins gestiona las actualizaciones posteriores al arranque.
+            if [ ! -f /swapfile ]; then
+              fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+              echo "/swapfile swap swap defaults 0 0" >> /etc/fstab
+            fi
+            dnf install -y java-17-amazon-corretto-headless git python3-pip
+            curl -fsSL -o /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
+            rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+            dnf install -y jenkins
+            usermod -aG docker jenkins
+            chgrp -R jenkins /opt/grafana && chmod 775 /opt/grafana && chmod 640 /opt/grafana/.env
+            systemctl enable --now jenkins
+          fi
           echo "*/5 * * * * root /usr/local/bin/grafana-sync.sh >> /var/log/grafana-sync.log 2>&1" > /etc/cron.d/grafana-sync
           /usr/local/bin/grafana-sync.sh || true
 
@@ -479,15 +597,21 @@ Outputs:
     Value: !Ref DataBucket
   ComandoSubirCsv:
     Description: Comando para alimentar el tablero (HU-01).
-    Value: !Sub aws s3 cp data/indicadores_2024-2.csv s3://${DataBucket}/raw/
+    Value: !Sub aws s3 cp build/demo/indicadores_2026-2.csv s3://${DataBucket}/raw/
   AthenaWorkGroupName:
     Value: !Ref AthenaWorkGroup
   GlueDatabaseName:
     Value: !Ref GlueDatabase
   GrafanaUrl:
     Description: URL del tablero (HU-04). Cambia si la instancia se apaga y se vuelve a encender.
-    Value: !Sub http://${GrafanaInstance.PublicIp}:3000
+    Value: !Sub http://${GrafanaInstance.PublicIp}
   GrafanaInstanceId:
     Value: !Ref GrafanaInstance
   RefrescoRegla:
     Value: !Ref RefrescoProgramado
+  JenkinsUrl:
+    Condition: ConJenkins
+    Description: Jenkins del Lab 04 (contraseña inicial en /var/lib/jenkins/secrets/initialAdminPassword).
+    Value: !Sub http://${GrafanaInstance.PublicIp}:8080
+  AlarmaLambda:
+    Value: !Ref AlarmaErroresLambda

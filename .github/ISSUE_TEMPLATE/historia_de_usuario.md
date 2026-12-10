@@ -1,6 +1,6 @@
 ---
 name: Historia de usuario
-about: Historia de usuario con criterios de aceptación Dado/Cuando/Entonces
+about: Ítem del backlog del proyecto (HU-XX) con criterios Dado/Cuando/Entonces
 title: "HU-XX: "
 labels: historia-de-usuario
 ---
@@ -11,9 +11,15 @@ Como **<actor>**, quiero **<capacidad>**, para **<beneficio>**.
 
 ## Criterios de aceptación
 
-- **Dado** <contexto> **cuando** <acción> **entonces** <resultado>.
+- [ ] **Dado** <contexto> **cuando** <acción> **entonces** <resultado>.
 
-## Notas / dependencias
+## Hito al que pertenece
+
+[semana N — nombre del hito]
+
+## Cómo se demostrará
+
+[URL / captura / comando]
 
 ## Definición de hecho
 

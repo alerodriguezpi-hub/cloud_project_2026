@@ -39,9 +39,7 @@ vive en la ruta (partición estilo Hive).
 | `horas_uso` | double | |
 | `periodo` | string | ✔ (clave de partición) |
 
-Se usa **partition projection** (`projection.periodo.type=enum`), así no hace falta `MSCK REPAIR TABLE` ni un crawler
-de Glue (ahorra costo y un paso manual). Para soportar periodos nuevos, añádalos a `projection.periodo.values` en
-`iac/main.yaml` y despliegue por PR.
+La Lambda registra cada partición en Glue después de escribir el Parquet. Los semestres nuevos quedan disponibles en Athena sin editar CloudFormation ni ejecutar un crawler.
 
 ## Rechazo de archivos inválidos
 

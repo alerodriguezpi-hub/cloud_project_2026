@@ -10,6 +10,7 @@ Todos los datos son ficticios y reproducibles (semilla fija).
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import numpy as np
@@ -83,11 +84,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--salida", default="data", help="carpeta de salida (default: data)")
     parser.add_argument("--semilla", type=int, default=SEMILLA_POR_DEFECTO)
+    parser.add_argument("--periodo", help="genera un solo semestre AAAA-1 o AAAA-2")
     args = parser.parse_args()
+    if args.periodo and not re.fullmatch(r"[0-9]{4}-[12]", args.periodo):
+        parser.error("--periodo debe tener formato AAAA-1 o AAAA-2")
 
     salida = Path(args.salida)
     salida.mkdir(parents=True, exist_ok=True)
-    for periodo, df in generar_todo(args.semilla).items():
+    datos = generar_todo(args.semilla)
+    if args.periodo and args.periodo not in datos:
+        rng = np.random.default_rng(args.semilla)
+        datos[args.periodo] = generar_periodo(args.periodo, len(PERIODOS), rng)
+    if args.periodo:
+        datos = {args.periodo: datos[args.periodo]}
+    for periodo, df in datos.items():
         ruta = salida / f"indicadores_{periodo}.csv"
         df.to_csv(ruta, index=False)
         print(f"{ruta}  ({len(df)} filas)")
