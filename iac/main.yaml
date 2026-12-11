@@ -493,7 +493,7 @@ Resources:
           FromPort: 80
           ToPort: 80
           CidrIp: !Ref AllowedCidr
-          Description: Dashboard Grafana (HTTP 80 -> contenedor 3000)
+          Description: Dashboard Grafana (HTTP 80 hacia el contenedor en 3000)
       Tags:
         - { Key: Curso, Value: GTN-2026-2 }
         - { Key: Equipo, Value: !Ref Equipo }
