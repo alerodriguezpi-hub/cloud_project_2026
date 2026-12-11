@@ -24,7 +24,7 @@
     {
       "id": 1,
       "title": "Evolución de la deserción por semestre (%)",
-      "description": "HU-02: tasa de deserción = desertores / matriculados por programa y semestre.",
+      "description": "HU-02: tasa de deserción = desertores / matriculados, una línea por programa. Cada punto es un semestre (el 1 se dibuja en enero y el 2 en julio).",
       "type": "timeseries",
       "datasource": {
         "type": "grafana-athena-datasource",
@@ -43,7 +43,7 @@
             "type": "grafana-athena-datasource",
             "uid": "athena-indicadores"
           },
-          "rawSQL": "WITH base AS (\n  SELECT periodo, programa, MAX(matriculados) AS matriculados, MAX(desertores) AS desertores\n  FROM indicadores_estudiantiles.indicadores\n  GROUP BY periodo, programa\n)\nSELECT\n  CAST(date_parse(concat(substr(periodo, 1, 4), IF(substr(periodo, 6, 1) = '1', '-01-01', '-07-01')), '%Y-%m-%d') AS timestamp) AS fecha,\n  periodo,\n  programa,\n  matriculados,\n  desertores,\n  ROUND(100.0 * desertores / matriculados, 2) AS tasa_desercion_pct\nFROM base\nORDER BY periodo, programa;",
+          "rawSQL": "WITH base AS (\n  SELECT periodo, programa, MAX(matriculados) AS matriculados, MAX(desertores) AS desertores\n  FROM indicadores_estudiantiles.indicadores\n  GROUP BY periodo, programa\n)\nSELECT\n  CAST(date_parse(concat(substr(periodo, 1, 4), IF(substr(periodo, 6, 1) = '1', '-01-01', '-07-01')), '%Y-%m-%d') AS timestamp) AS fecha,\n  programa,\n  ROUND(100.0 * desertores / matriculados, 2) AS tasa_desercion_pct\nFROM base\nORDER BY fecha, programa;",
           "format": 0,
           "connectionArgs": {
             "catalog": "__default",
@@ -66,8 +66,13 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "showPoints": "always"
-          }
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true,
+            "axisSoftMin": 0
+          },
+          "displayName": "${__field.labels.programa}",
+          "decimals": 1
         },
         "overrides": []
       },
@@ -240,7 +245,7 @@
       "transformations": [],
       "fieldConfig": {
         "defaults": {
-          "unit": "h",
+          "unit": "suffix: h",
           "decimals": 1
         },
         "overrides": []
