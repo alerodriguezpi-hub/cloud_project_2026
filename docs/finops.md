@@ -18,6 +18,7 @@ Presupuesto objetivo: **≤ 12 USD/mes**. Precios de referencia `us-east-1` (on-
 | CloudWatch Logs + 1 alarma | logs de Lambda, pocos KB; 10 alarmas gratis | ~0.01 |
 | **Total 24×7** | | **≈ 12.0** |
 | **Total con EC2 apagada fuera de uso** (10 h/día, 22 días ≈ 220 h) | EC2 2.29 + IPv4 1.10 + EBS 0.64 + resto 0.11 | **≈ 4.1** |
+| **Total desplegado (con IP elástica, 11-dic-2026)** | EC2 2.29 + IP elástica 3.65 (730 h) + EBS 0.64 + resto 0.11 | **≈ 6.7** |
 
 **Lectura honesta:** encendida 24×7 el costo queda *justo en el límite* de 12 USD (el IPv4 público se cobra desde 2024).
 La decisión de FinOps es **apagar la EC2 fuera de horario** (también lo exige AWS Academy cuando se apaga el laboratorio);
@@ -44,8 +45,8 @@ puede costar más de ~0.005 USD) y los resultados expiran a los 7 días.
 
 ## Palancas de ahorro / riesgos
 
-- Apagar la EC2 fuera de uso (mayor palanca). La URL de Grafana cambia al volver a encenderla (sin IP elástica, que
-  costaría ~3.6 USD/mes con la instancia apagada).
+- Apagar la EC2 fuera de uso (mayor palanca). Desde el despliegue en el Learner Lab la EC2 tiene IP elástica
+  (~3.65 USD/mes, se cobra también apagada), así la URL de Grafana no cambia al volver a encenderla.
 - Mantener Parquet + particiones; no volver a consultar los CSV de `raw/` desde Athena.
 - Si algo cambia (nueva instancia, nuevo servicio), actualizar esta tabla y el README.
 

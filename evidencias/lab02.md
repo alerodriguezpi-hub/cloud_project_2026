@@ -1,6 +1,6 @@
 # Lab 02 — Servidor propio: EC2 + puertos
 
-**URL pública:** _(pendiente — salida `GrafanaUrl` del stack, p. ej. `http://<ip-publica>`)_ · Captura: `lab02-ec2-pagina.png` _(pendiente)_
+**URL pública:** http://32.195.167.151 (IP elástica `GrafanaEip`, fija entre sesiones del Learner Lab) · Captura: `lab02-ec2-pagina.png` _(pendiente)_
 
 ## ¿Por qué el Security Group solo abre lo necesario?
 
