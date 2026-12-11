@@ -107,7 +107,7 @@ Grafana solo en 1 o 2 minutos. Si se quiere comprobar, en CloudShell:
 
 ```bash
 cd /tmp && git clone -q https://github.com/alerodriguezpi-hub/cloud_project_2026 && cd cloud_project_2026
-EQUIPO=grupo9 ./scripts/estado.sh        # enciende la EC2 si está apagada y verifica el tablero
+EQUIPO=grupo9 bash scripts/estado.sh        # enciende la EC2 si está apagada y verifica el tablero
 ```
 
 La contraseña de admin de Grafana es un secreto en SSM Parameter Store y nunca queda en el repo:

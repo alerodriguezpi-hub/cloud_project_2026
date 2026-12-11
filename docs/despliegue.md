@@ -28,7 +28,7 @@ Si el tablero no responde, ejecute la comprobación en CloudShell. Si la EC2 est
 
 ```bash
 cd /tmp && git clone -q https://github.com/alerodriguezpi-hub/cloud_project_2026 && cd cloud_project_2026
-EQUIPO=grupo9 ./scripts/estado.sh
+EQUIPO=grupo9 bash scripts/estado.sh
 ```
 
 Para ver la contraseña de admin de Grafana:
@@ -66,7 +66,7 @@ de la sesión, así que no se copian llaves a ningún lado.
    La contraseña de Grafana se toma de SSM o se genera y se guarda allí.
 4. Verificar:
    ```bash
-   EQUIPO=grupo9 ./scripts/estado.sh
+   EQUIPO=grupo9 bash scripts/estado.sh
    ```
 
 ## Bitácora (11 de diciembre de 2026, hora UTC)
@@ -83,6 +83,7 @@ de la sesión, así que no se copian llaves a ningún lado.
 | 03:56–03:57 | Prueba de reinicio | EC2 detenida (18 s) y encendida (18 s). Misma IP `32.195.167.151` y las 4 gráficas responden. |
 | 03:58 | HU-01 de punta a punta | Se subió `indicadores_2026-2.csv` a `raw/`. A los 40 s aparece `curated/periodo=2026-2/` y la gráfica de deserción pasa de 6 a 7 semestres. |
 | 03:59 | Monitoreo | Alarma de la Lambda en `OK`. Regla de EventBridge `ENABLED`, `rate(1 day)`. |
+| 04:07 | Redespliegue con el mismo script | `EXIT=0` sin cambios en el stack; la contraseña se reutilizó desde SSM. `estado.sh` reporta stack, EC2, tablero (HTTP 200) y 7 periodos. |
 
 ## Problemas encontrados y cómo evitarlos
 

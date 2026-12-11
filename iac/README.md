@@ -55,7 +55,7 @@ ID=$(aws cloudformation describe-stacks --stack-name gtn-grupo9 \
 aws ec2 stop-instances --instance-ids "$ID"     # apagar
 aws ec2 start-instances --instance-ids "$ID"    # encender (la URL no cambia: IP elástica)
 ```
-O simplemente `EQUIPO=grupo9 ./scripts/estado.sh`, que enciende la EC2 si hace falta y comprueba el tablero.
+O simplemente `EQUIPO=grupo9 bash scripts/estado.sh`, que enciende la EC2 si hace falta y comprueba el tablero.
 
 ## Destruir (solo al final del curso: libera la IP elástica y la URL cambiaría)
 ```bash

@@ -2,7 +2,7 @@
 # Estado del despliegue al iniciar una sesión del Learner Lab (no cambia nada salvo encender la EC2 si está apagada).
 #
 # Uso (CloudShell o cualquier terminal con credenciales del laboratorio):
-#   EQUIPO=grupo9 ./scripts/estado.sh
+#   EQUIPO=grupo9 bash scripts/estado.sh
 #
 # Muestra: estado del stack, estado de la EC2 (la enciende si está detenida), URL fija del tablero,
 # salud de Grafana y los periodos cargados en S3.
