@@ -591,6 +591,21 @@ Resources:
           echo "*/5 * * * * root /usr/local/bin/grafana-sync.sh >> /var/log/grafana-sync.log 2>&1" > /etc/cron.d/grafana-sync
           /usr/local/bin/grafana-sync.sh || true
 
+  # IP fija: la sesión del Learner Lab apaga la EC2 al terminar y una IP pública normal cambia en cada arranque.
+  # Con la IP elástica la URL del tablero es siempre la misma (costo en docs/costos.md).
+  GrafanaEip:
+    Type: AWS::EC2::EIP
+    DependsOn: GatewayAttachment
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref GrafanaInstance
+      Tags:
+        - { Key: Name, Value: !Sub "gtn-${Equipo}-grafana" }
+        - { Key: Curso, Value: GTN-2026-2 }
+        - { Key: Equipo, Value: !Ref Equipo }
+        - { Key: Proyecto, Value: "5" }
+        - { Key: Ambiente, Value: lab }
+
 Outputs:
   BucketDatos:
     Description: Bucket del data lake (subir CSV a raw/).
@@ -603,8 +618,11 @@ Outputs:
   GlueDatabaseName:
     Value: !Ref GlueDatabase
   GrafanaUrl:
-    Description: URL del tablero (HU-04). Cambia si la instancia se apaga y se vuelve a encender.
-    Value: !Sub http://${GrafanaInstance.PublicIp}
+    Description: URL fija del tablero (HU-04), servida por la IP elástica; no cambia al apagar/encender la EC2.
+    Value: !Sub http://${GrafanaEip.PublicIp}
+  GrafanaIpElastica:
+    Description: IP pública fija de la EC2 de Grafana.
+    Value: !GetAtt GrafanaEip.PublicIp
   GrafanaInstanceId:
     Value: !Ref GrafanaInstance
   RefrescoRegla:
@@ -612,6 +630,6 @@ Outputs:
   JenkinsUrl:
     Condition: ConJenkins
     Description: Jenkins del Lab 04 (contraseña inicial en /var/lib/jenkins/secrets/initialAdminPassword).
-    Value: !Sub http://${GrafanaInstance.PublicIp}:8080
+    Value: !Sub http://${GrafanaEip.PublicIp}:8080
   AlarmaLambda:
     Value: !Ref AlarmaErroresLambda
