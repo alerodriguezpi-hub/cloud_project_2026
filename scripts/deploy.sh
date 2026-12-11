@@ -24,11 +24,21 @@ fi
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ"
 
+# Contraseña de admin de Grafana: se guarda como secreto en SSM Parameter Store (SecureString) para no
+# perderla ni cambiarla en cada redespliegue. Orden: variable de entorno > SSM > nueva aleatoria.
+PARAM_CLAVE="/gtn/${EQUIPO}/grafana-admin-password"
 GENERADA=""
+if [[ -z "${GRAFANA_ADMIN_PASSWORD:-}" ]]; then
+  GRAFANA_ADMIN_PASSWORD="$(aws ssm get-parameter --name "$PARAM_CLAVE" --with-decryption \
+    --query Parameter.Value --output text --region "$REGION" 2>/dev/null || true)"
+fi
 if [[ -z "${GRAFANA_ADMIN_PASSWORD:-}" ]]; then
   GRAFANA_ADMIN_PASSWORD="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-20)"
   GENERADA="1"
 fi
+aws ssm put-parameter --name "$PARAM_CLAVE" --type SecureString --overwrite \
+  --description "Admin de Grafana del stack gtn-${EQUIPO}" --value "$GRAFANA_ADMIN_PASSWORD" \
+  --region "$REGION" >/dev/null
 
 echo ">> cfn-lint"
 cfn-lint iac/main.yaml -i W3002   # W3002: Code local, lo resuelve `package`
@@ -78,5 +88,6 @@ done
 echo
 aws cloudformation describe-stacks --stack-name "$STACK" --region "$REGION" \
   --query "Stacks[0].Outputs[].[OutputKey,OutputValue]" --output table
-[[ -n "$GENERADA" ]] && echo "Contraseña admin de Grafana (guárdela, no se vuelve a mostrar): ${GRAFANA_ADMIN_PASSWORD}"
+[[ -n "$GENERADA" ]] && echo "Se generó una contraseña nueva de admin de Grafana y quedó en SSM: ${PARAM_CLAVE}"
+echo "Para verla: aws ssm get-parameter --name ${PARAM_CLAVE} --with-decryption --query Parameter.Value --output text"
 echo "Listo. Grafana tarda ~3-5 min en estar disponible tras crear la instancia."
