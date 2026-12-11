@@ -12,8 +12,9 @@ Gestión de Tecnologías en la Nube 2026-2 (UNAL) · **Grupo 9** (`grupo9`)
 | **Actores** | Coordinador (decide) · Asistente (alimenta datos) · Comité (consume el tablero) |
 | **Solución** | El asistente sube un CSV a S3 y todo se actualiza solo; el comité abre un link de Grafana, sin instalar nada. |
 | **Datos** | Ficticios, generados por `scripts/generar_datos.py` (semilla fija). |
-| **Costo mensual** | Estimado ≈ 4.1 USD (EC2 apagada fuera de horario; ≈ 12 USD a 24×7) · objetivo ≤ 12 USD · real: _pendiente del primer despliegue_ ([docs/costos.md](docs/costos.md)). |
-| **URL de la demo** | `<GrafanaUrl del stack, ver Outputs>` (puerto 80) |
+| **Costo mensual** | Estimado ≈ 6.7 USD (EC2 apagada fuera de horario + IP elástica; ≈ 12 USD a 24×7) · objetivo ≤ 12 USD · real: se mide en Cost Explorer con el tag `Proyecto=5` ([docs/costos.md](docs/costos.md)). |
+| **URL de la demo** | **http://32.195.167.151** (puerto 80, IP elástica: no cambia entre sesiones del Learner Lab) |
+| **Estado** | ✅ Desplegado en AWS Academy Learner Lab el 11-dic-2026 (stack `gtn-grupo9`, `us-east-1`). Bitácora: [docs/despliegue.md](docs/despliegue.md) |
 | **Despliegue** | `EQUIPO=grupo9 LAB_ROLE_ARN=<arn> ./scripts/deploy.sh` → `aws cloudformation deploy --template-file build/main.packaged.yaml --stack-name gtn-grupo9 --capabilities CAPABILITY_NAMED_IAM` ([iac/README.md](iac/README.md)) |
 
 ### Historias de usuario
@@ -96,24 +97,48 @@ cfn-lint iac/main.yaml -i W3002      # valida la plantilla (W3002: el empaquetad
 
 ## Despliegue en AWS Academy
 
-Requisitos: AWS CLI con credenciales del laboratorio en el entorno (nunca en el repo) y el ARN de `LabRole`.
+**Ya está desplegado.** El tablero vive en http://32.195.167.151 y la guía completa está en
+[docs/despliegue.md](docs/despliegue.md).
+
+### Al iniciar cada sesión del Learner Lab
+
+No hay que hacer nada. *Start Lab* vuelve a encender la EC2, la IP elástica mantiene la misma URL y Docker levanta
+Grafana solo en 1 o 2 minutos. Si se quiere comprobar, en CloudShell:
 
 ```bash
-EQUIPO=mi-equipo LAB_ROLE_ARN=arn:aws:iam::<cuenta>:role/LabRole ./scripts/deploy.sh
+cd /tmp && git clone -q https://github.com/alerodriguezpi-hub/cloud_project_2026 && cd cloud_project_2026
+EQUIPO=grupo9 ./scripts/estado.sh        # enciende la EC2 si está apagada y verifica el tablero
+```
+
+La contraseña de admin de Grafana es un secreto en SSM Parameter Store y nunca queda en el repo:
+
+```bash
+aws ssm get-parameter --name /gtn/grupo9/grafana-admin-password --with-decryption --query Parameter.Value --output text
+```
+
+### Volver a desplegar (desde AWS CloudShell)
+
+CloudShell usa las credenciales de la sesión del laboratorio. Trabaje en `/tmp`, porque el `$HOME` tiene solo 1 GB.
+
+```bash
+mkdir -p /tmp/gtn && cd /tmp/gtn && git clone -q https://github.com/alerodriguezpi-hub/cloud_project_2026 && cd cloud_project_2026
+python3 -m venv /tmp/gtn/venv && . /tmp/gtn/venv/bin/activate && TMPDIR=/tmp pip install -q --no-cache-dir cfn-lint pandas numpy
+EQUIPO=grupo9 LAB_ROLE_ARN=$(aws iam get-role --role-name LabRole --query Role.Arn --output text) ./scripts/deploy.sh
 ```
 
 El script ejecuta lint, empaqueta la Lambda (`aws cloudformation package`), despliega el stack
 (`aws cloudformation deploy ... --capabilities CAPABILITY_NAMED_IAM`), publica la configuración de Grafana y sube los CSV
 de ejemplo. Si `CAPABILITY_NAMED_IAM` falla, confirme con el profesor y use `LabRole` (parámetro `LabRoleArn`).
-Grafana queda disponible unos minutos después en la salida `GrafanaUrl` del stack.
+Grafana queda disponible unos minutos después en la salida `GrafanaUrl` del stack. Redesplegar actualiza el mismo stack y
+conserva la IP; solo destruirlo la libera.
 
 ### Demo (sustentación)
 
-1. Abrir `GrafanaUrl` (puerto 80) → se ven las 4 gráficas.
-2. Elegir un semestre que aún no aparezca. Por ejemplo, en Bash:
+1. Abrir http://32.195.167.151 → se ven las 4 gráficas (2022-1 a 2024-2 y 2026-2).
+2. Elegir un semestre que aún no aparezca (2026-2 ya se cargó en la prueba; use p. ej. 2025-1). En CloudShell:
    ```bash
-   python scripts/generar_datos.py --periodo 2026-2 --salida build/demo
-   aws s3 cp build/demo/indicadores_2026-2.csv s3://<BucketDatos>/raw/
+   python scripts/generar_datos.py --periodo 2025-1 --salida build/demo
+   aws s3 cp build/demo/indicadores_2025-1.csv s3://gtn-grupo9-634933776060-datos/raw/
    ```
 3. La Lambda convierte a Parquet y registra el semestre en Glue. Recargar el tablero y confirmar que aparece el nuevo periodo. Si el CSV es inválido aparece en `rejected/`.
 4. Reto extra: la regla de EventBridge reprocesa `raw/` cada día (`RefreshSchedule`).
@@ -121,7 +146,7 @@ Grafana queda disponible unos minutos después en la salida `GrafanaUrl` del sta
 ## Equipo: lo que se hace a mano
 
 Crear el repo desde la plantilla (`gtn-proyecto-<nombre>`), ramas + PRs (nada directo a `main`), abrir los issues
-([docs/issues](docs/issues)), configurar el job de Jenkins, desplegar y ensayar la sustentación.
+([docs/issues](docs/issues)), configurar el job de Jenkins, tomar las capturas de `evidencias/` y ensayar la sustentación. El despliegue ya está hecho (ver [docs/despliegue.md](docs/despliegue.md)).
 
 ## Estado de verificación
 
@@ -129,8 +154,10 @@ Crear el repo desde la plantilla (`gtn-proyecto-<nombre>`), ramas + PRs (nada di
 |---|---|
 | Generador de datos y Lambda (14 pruebas, moto) | ✅ pasan en local |
 | `cfn-lint` de `iac/main.yaml` | ✅ sin errores (solo W3002 esperado, ignorado de forma explícita) |
-| Despliegue real en AWS Academy | ⚠️ **no probado** (sin credenciales en este entorno) |
-| Dashboard de Grafana contra Athena real | ⚠️ **no probado** |
-| Capa `AWSSDKPandas` (ARN/versión por defecto) | ⚠️ verificar versión vigente antes de desplegar |
+| Despliegue real en AWS Academy | ✅ `CREATE_COMPLETE` en 2 min 2 s (11-dic-2026), ver [docs/despliegue.md](docs/despliegue.md) |
+| Dashboard de Grafana contra Athena real | ✅ 4 gráficas con datos, acceso anónimo de solo lectura |
+| HU-01 de punta a punta (subir CSV → tablero) | ✅ 2026-2 aparece en ~40 s |
+| URL fija tras apagar/encender la EC2 | ✅ misma IP elástica, tablero OK |
+| Capa `AWSSDKPandas` (ARN/versión por defecto) | ✅ versión 20 vigente en `us-east-1` (verificada al desplegar) |
 | Jenkins en la EC2 (`InstalarJenkins=true`) y despliegue por el puerto 80 | ⚠️ **no probado** (Lab 04, pendiente en AWS) |
 | Evidencias de laboratorios (capturas) | ⚠️ pendientes, ver [evidencias/](evidencias) |
